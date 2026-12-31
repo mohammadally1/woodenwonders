@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wooden Wonders by Ally | Furniture & Interior Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wood-dark: #3e2723;
+      --wood-main: #6d4c33;
+      --wood-warm: #8b5e3c;
+      --wood-light: #d7c3b0;
+      --cream: #faf7f2;
+      --white: #ffffff;
+      --text: #2c1e16;
+      --muted: #6e5a4f;
+      --border: #e8dfd5;
+      --wa: #15803d;
+      --fb: #1877f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background: var(--cream); color: var(--text); line-height: 1.55; }
+    .delivery-bar { background: var(--wood-dark); color: #f5ebe0; text-align: center; font-size: 0.82rem; padding: 0.5rem 0.75rem; font-weight: 500; }
+    nav { background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0.7rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .brand { text-decoration: none; color: var(--wood-dark); display: flex; flex-direction: column; }
+    .brand-main { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--wood-warm); font-weight: 700; }
+    .nav-actions { display: flex; gap: 0.45rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.6rem 1.05rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn-sm { padding: 0.42rem 0.78rem; font-size: 0.82rem; }
+    .btn-wood { background: var(--wood-main); color: #fff; }
+    .btn-white { background: #fff; color: var(--wood-dark); border: 1px solid var(--border); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-fb { background: var(--fb); color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; padding: 0.35rem 0.65rem; font-size: 0.78rem; }
+    .hero { background: linear-gradient(135deg, #ffffff, #f7f1e8); border-bottom: 1px solid var(--border); padding: 2.6rem 1rem 2.2rem; text-align: center; }
+    .hero-inner { max-width: 750px; margin: 0 auto; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--wood-dark); line-height: 1.15; }
+    .hero-by { display: block; font-size: 0.92rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--wood-warm); margin: 0.3rem 0 0.9rem; }
+    .hero-desc { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto 1.2rem; }
+    .pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.35rem; }
+    .pill { background: #fff; border: 1px solid var(--wood-light); color: var(--wood-dark); padding: 0.38rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+    .hero-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.65rem; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.8rem 1rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--wood-dark); border-left: 4px solid var(--wood-warm); padding-left: 0.7rem; margin-bottom: 1rem; }
+    .controls { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.35rem; }
+    .search-box { width: 100%; padding: 0.72rem 0.95rem; border: 1px solid var(--border); border-radius: 10px; font-size: 0.96rem; background: #fff; }
+    .categories { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .cat-btn { padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--muted); cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .cat-btn.active { background: var(--wood-main); color: #fff; border-color: var(--wood-main); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.15rem; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 12px rgba(62,39,35,0.05); }
+    .card-img { width: 100%; height: 205px; background: #f3ece4; cursor: pointer; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-empty { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--wood-warm); background: linear-gradient(135deg, #f5efe6, #eadfd2); font-size: 0.85rem; font-weight: 600; }
+    .card-body { padding: 1rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; font-size: 0.7rem; background: #f3ece4; color: var(--wood-dark); padding: 0.18rem 0.55rem; border-radius: 999px; margin-bottom: 0.4rem; font-weight: 700; text-transform: uppercase; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--wood-dark); margin-bottom: 0.3rem; }
+    .card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+    .price { font-size: 1.1rem; font-weight: 700; color: var(--wood-dark); }
+    .info-panel { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; margin-top: 2.2rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .contact-card { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem; }
+    .contact-card small { display: block; color: var(--wood-warm); font-weight: 700; text-transform: uppercase; font-size: 0.72rem; margin-bottom: 0.25rem; }
+    .contact-card a, .contact-card span { color: var(--wood-dark); text-decoration: none; font-weight: 600; font-size: 0.94rem; word-break: break-word; }
+    footer { background: var(--wood-dark); color: #e7ddd3; text-align: center; padding: 1.8rem 1rem; margin-top: 2.2rem; font-size: 0.86rem; }
+    .owner-link { margin-top: 0.8rem; color: #c4b0a0; background: none; border: none; font-size: 0.78rem; cursor: pointer; text-decoration: underline; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(30,18,12,0.78); z-index: 999; overflow-y: auto; padding: 1rem; }
+    .modal.open { display: flex; align-items: flex-start; justify-content: center; }
+    .modal-box { background: #fff; width: 100%; max-width: 650px; margin: 1rem auto; border-radius: 14px; padding: 1.25rem; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; margin-bottom: 1rem; }
+    .fg { margin-bottom: 0.8rem; }
+    .fg label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--wood-dark); margin-bottom: 0.22rem; }
+    .fg input, .fg textarea { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; font-family: inherit; }
+    .edit-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .export-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .status-msg { margin-top: 0.6rem; font-size: 0.86rem; font-weight: 700; color: var(--wa); }
+    .img-zoom { max-width: 92vw; max-height: 82vh; border-radius: 10px; display: block; margin: 2rem auto 0.8rem; }
+  </style>
+</head>
+<body>
+
+  <div id="delivery-bar" class="delivery-bar"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-main" id="nav-company"></span>
+        <span class="brand-sub" id="nav-sub"></span>
+      </a>
+      <div class="nav-actions">
+        <a href="#catalog" class="btn btn-white btn-sm">Items</a>
+        <a href="#contact" class="btn btn-wood btn-sm">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title" id="hero-company"></h1>
+      <span class="hero-by" id="hero-sub"></span>
+      <p class="hero-desc" id="hero-tagline"></p>
+      <div class="pills">
+        <span class="pill" id="pill-local"></span>
+        <span class="pill" id="pill-national"></span>
+      </div>
+      <div class="hero-btns">
+        <a id="hero-wa" href="#" target="_blank" class="btn btn-wa">💬 WhatsApp Order</a>
+        <a id="hero-call" href="#" class="btn btn-wood">📞 Call Now</a>
+        <a id="hero-fb" href="#" target="_blank" class="btn btn-fb">Facebook</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="catalog">
+      <h2 class="section-title">Furniture &amp; Interior Collection</h2>
+      <div class="controls">
+        <input type="text" id="search-input" class="search-box" placeholder="Search beds, tables, chairs, interior design..." oninput="renderItems()" />
+        <div id="category-tabs" class="categories"></div>
+      </div>
+      <div id="items-grid" class="grid"></div>
+    </section>
+
+    <section id="contact" class="info-panel">
+      <h2 class="section-title">About &amp; Contact Us</h2>
+      <p id="about-text" style="color: var(--muted); margin-bottom: 1rem;"></p>
+      <div class="contact-grid">
+        <div class="contact-card"><small>Founder</small><span id="info-founder"></span></div>
+        <div class="contact-card"><small>Phone &amp; WhatsApp</small><a id="info-phone" href="#"></a></div>
+        <div class="contact-card"><small>Location</small><span id="info-location"></span></div>
+        <div class="contact-card"><small>Delivery</small><span id="info-delivery"></span></div>
+        <div class="contact-card"><small>Facebook Page</small><a id="info-fb" href="#" target="_blank">Visit Wooden Wonders &rarr;</a></div>
+      </div>
+      <div style="margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
+        <a id="contact-wa-btn" href="#" target="_blank" class="btn btn-wa">💬 Contact on WhatsApp</a>
+        <a id="contact-call-btn" href="#" class="btn btn-wood">📞 Call Mohammad Ali</a>
+        <a id="contact-fb-btn" href="#" target="_blank" class="btn btn-fb">Facebook Page</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; <span id="year"></span> <strong id="footer-brand"></strong> &bull; Founded by <span id="footer-founder"></span></div>
+    <button class="owner-link" onclick="openOwnerLogin()">Owner Login (Edit Items &amp; Details)</button>
+  </footer>
+
+  <!-- Image Zoom Modal -->
+  <div id="img-modal" class="modal" onclick="this.classList.remove('open')">
+    <div style="text-align: center;">
+      <img id="zoom-src" class="img-zoom" src="" alt="Preview" />
+      <p style="color: #fff; font-size: 0.9rem;">Tap anywhere to close</p>
+    </div>
+  </div>
+
+  <!-- Owner Edit Modal (Hidden from public unless PIN unlocked) -->
+  <div id="editor-modal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Owner Dashboard (Read-Only for Public)</h3>
+        <button class="btn btn-white btn-sm" onclick="closeEditor()">✕ Close</button>
+      </div>
+
+      <div class="fg"><label>Company Name</label><input id="ed-company" type="text" /></div>
+      <div class="fg"><label>Sub-branding (e.g. by Ally)</label><input id="ed-sub" type="text" /></div>
+      <div class="fg"><label>Founder Name</label><input id="ed-founder" type="text" /></div>
+      <div class="fg"><label>Hero Tagline</label><input id="ed-tagline" type="text" /></div>
+      <div class="fg"><label>About Us Text</label><textarea id="ed-about" rows="2"></textarea></div>
+      <div class="fg"><label>Currency (e.g. Rs. )</label><input id="ed-currency" type="text" /></div>
+      <div class="fg"><label>Phone / WhatsApp Display</label><input id="ed-phone" type="text" /></div>
+      <div class="fg"><label>WhatsApp Number (digits only, e.g. 923215097145)</label><input id="ed-wa" type="text" /></div>
+      <div class="fg"><label>Facebook Link</label><input id="ed-fb" type="url" /></div>
+      <div class="fg"><label>Location</label><input id="ed-location" type="text" /></div>
+      <div class="fg"><label>Local Delivery Text</label><input id="ed-local" type="text" /></div>
+      <div class="fg"><label>National Delivery Text</label><input id="ed-national" type="text" /></div>
+      <div class="fg"><label>Owner PIN (change from 1234 if you like)</label><input id="ed-pin" type="text" /></div>
+
+      <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--border);" />
+      <h4 id="form-item-title" style="margin-bottom: 0.6rem;">Add / Edit Item</h4>
+      <input type="hidden" id="edit-index" value="-1" />
+      <div class="fg"><label>Item Name</label><input id="item-name" type="text" placeholder="e.g. Solid Sheesham King Bed" /></div>
+      <div class="fg"><label>Price (numbers or text)</label><input id="item-price" type="text" placeholder="e.g. 85,000" /></div>
+      <div class="fg"><label>Category</label><input id="item-cat" type="text" placeholder="e.g. Bedroom, Dining, Interior Design" /></div>
+      <div class="fg"><label>Description</label><input id="item-desc" type="text" placeholder="Size, wood type, finish details..." /></div>
+      <div class="fg">
+        <label>Picture URL (recommended so WhatsApp order includes the pic link)</label>
+        <input id="item-img" type="url" placeholder="https://..." />
+      </div>
+      <div class="fg">
+        <label>Or Choose Photo From Phone (shows on website)</label>
+        <input id="item-file" type="file" accept="image/*" onchange="handleFilePick(this)" />
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button class="btn btn-wood btn-sm" onclick="saveItem()">+ Save Item</button>
+        <button class="btn btn-white btn-sm" onclick="resetItemForm()">Clear</button>
+      </div>
+
+      <h4 style="margin: 1.2rem 0 0.5rem;">Your Listed Items</h4>
+      <div id="ed-items-list"></div>
+
+      <div class="export-bar">
+        <button class="btn btn-wood btn-sm" onclick="applyEdits()">Apply Preview</button>
+        <button class="btn btn-wa btn-sm" onclick="copyUpdatedHTML()">📋 Copy Updated HTML</button>
+        <button class="btn btn-white btn-sm" onclick="downloadUpdatedHTML()">⬇️ Download index.html</button>
+      </div>
+      <div id="ed-status" class="status-msg"></div>
+      <p style="font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem;">
+        After adding or removing items, tap <strong>Copy Updated HTML</strong> and paste it into <code>index.html</code> on GitHub so all visitors see the changes.
+      </p>
+    </div>
+  </div>
+
+  <script id="site-data" type="application/json">
+{
+  "company": "Wooden Wonders",
+  "sub": "by Ally",
+  "founder": "Mohammad Ali",
+  "tagline": "Handcrafted wooden furniture and custom interior design tailored for modern homes and offices.",
+  "about": "Founded by Mohammad Ali in Rawalpindi, Wooden Wonders by Ally creates durable, custom-crafted wooden furniture and warm interior spaces built to last.",
+  "currency": "Rs. ",
+  "phone": "+92 321 5097145",
+  "whatsapp": "923215097145",
+  "facebook": "https://www.facebook.com/share/1A7x52dzpg/",
+  "location": "Rawalpindi, Pakistan",
+  "localDelivery": "Free Delivery in Rawalpindi & Islamabad",
+  "nationalDelivery": "Paid Delivery Available Across Pakistan",
+  "ownerPin": "1234",
+  "items": [
+    {
+      "name": "Handcrafted Wooden Dining Table",
+      "price": "65,000",
+      "category": "Dining",
+      "desc": "Solid wood 6-seater dining table with natural polish and custom finish.",
+      "image": ""
+    },
+    {
+      "name": "Modern Solid Wood Bed Set",
+      "price": "95,000",
+      "category": "Bedroom",
+      "desc": "King-size wooden bed with matching side tables crafted for timeless comfort.",
+      "image": ""
+    },
+    {
+      "name": "Custom Room Interior Design",
+      "price": "On Quote",
+      "category": "Interior Design",
+      "desc": "Wooden wall paneling, media walls, wardrobes, and complete room styling.",
+      "image": ""
+    }
+  ]
+}
+  </script>
+
+  <script>
+    let siteData = JSON.parse(document.getElementById("site-data").textContent);
+    let selectedCategory = "All";
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+    }
+
+    function renderSite() {
+      document.title = `${siteData.company} ${siteData.sub} | Furniture & Interior Design`;
+      document.getElementById("nav-company").textContent = siteData.company;
+      document.getElementById("nav-sub").textContent = siteData.sub;
+      document.getElementById("hero-company").textContent = siteData.company;
+      document.getElementById("hero-sub").textContent = siteData.sub;
+      document.getElementById("hero-tagline").textContent = siteData.tagline;
+      document.getElementById("about-text").textContent = siteData.about;
+      document.getElementById("delivery-bar").textContent = `${siteData.localDelivery} • ${siteData.nationalDelivery}`;
+      document.getElementById("pill-local").textContent = "🚚 " + siteData.localDelivery;
+      document.getElementById("pill-national").textContent = "📦 " + siteData.nationalDelivery;
+      document.getElementById("info-founder").textContent = siteData.founder;
+      document.getElementById("footer-brand").textContent = `${siteData.company} ${siteData.sub}`;
+      document.getElementById("footer-founder").textContent = siteData.founder;
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const telHref = "tel:" + siteData.phone.replace(/\s+/g, "");
+      const waHref = "https://wa.me/" + siteData.whatsapp.replace(/\D/g, "");
+      document.getElementById("hero-wa").href = waHref;
+      document.getElementById("hero-call").href = telHref;
+      document.getElementById("hero-fb").href = siteData.facebook;
+      document.getElementById("info-phone").textContent = siteData.phone;
+      document.getElementById("info-phone").href = telHref;
+      document.getElementById("info-location").textContent = siteData.location;
+      document.getElementById("info-delivery").textContent = `${siteData.localDelivery} | ${siteData.nationalDelivery}`;
+      document.getElementById("info-fb").href = siteData.facebook;
+      document.getElementById("contact-wa-btn").href = waHref;
+      document.getElementById("contact-call-btn").href = telHref;
+      document.getElementById("contact-fb-btn").href = siteData.facebook;
+
+      renderCategories();
+      renderItems();
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(siteData.items.map(i => i.category).filter(Boolean))];
+      document.getElementById("category-tabs").innerHTML = cats.map(c =>
+        `<button class="cat-btn ${c === selectedCategory ? 'active' : ''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`
+      ).join("");
+    }
+
+    function setCat(c) { selectedCategory = c; renderCategories(); renderItems(); }
+
+    function renderItems() {
+      const q = document.getElementById("search-input").value.toLowerCase();
+      const wa = siteData.whatsapp.replace(/\D/g, "");
+      const filtered = siteData.items.filter(i =>
+        (selectedCategory === "All" || i.category === selectedCategory) &&
+        (i.name + " " + i.desc + " " + i.category).toLowerCase().includes(q)
+      );
+      const grid = document.getElementById("items-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color: var(--muted);">No items matched your search.</p>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(item => {
+        const priceLabel = isNaN(String(item.price).replace(/,/g, "")) ? item.price : siteData.currency + item.price;
+        let msg = `Assalam-o-Alaikum! I would like to place an order at ${siteData.company} ${siteData.sub}:\n*Item:* ${item.name}\n*Price:* ${priceLabel}`;
+        if (item.image && item.image.startsWith("http")) msg += `\n*Item Pic:* ${item.image}`;
+        const waLink = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+        const imgHtml = item.image
+          ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" onclick="zoomImg('${esc(item.image)}')" />`
+          : `<div class="img-empty"><span>🪵</span><span>Wooden Wonders</span></div>`;
+        return `
+          <div class="card">
+            <div class="card-img">${imgHtml}</div>
+            <div class="card-body">
+              <div>
+                ${item.category ? `<span class="badge">${esc(item.category)}</span>` : ""}
+                <h3>${esc(item.name)}</h3>
+                <p>${esc(item.desc)}</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">${esc(priceLabel)}</span>
+                <a href="${waLink}" target="_blank" class="btn btn-wa btn-sm">Place Order</a>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function zoomImg(src) {
+      document.getElementById("zoom-src").src = src;
+      document.getElementById("img-modal").classList.add("open");
+    }
+
+    function openOwnerLogin() {
+      const pin = prompt("Enter Owner PIN to edit items & details (default is 1234):");
+      if (pin === null) return;
+      if (pin !== String(siteData.ownerPin || "1234")) {
+        alert("Incorrect PIN.");
+        return;
+      }
+      openEditor();
+    }
+
+    function openEditor() {
+      document.getElementById("ed-company").value = siteData.company;
+      document.getElementById("ed-sub").value = siteData.sub;
+      document.getElementById("ed-founder").value = siteData.founder;
+      document.getElementById("ed-tagline").value = siteData.tagline;
+      document.getElementById("ed-about").value = siteData.about;
+      document.getElementById("ed-currency").value = siteData.currency;
+      document.getElementById("ed-phone").value = siteData.phone;
+      document.getElementById("ed-wa").value = siteData.whatsapp;
+      document.getElementById("ed-fb").value = siteData.facebook;
+      document.getElementById("ed-location").value = siteData.location;
+      document.getElementById("ed-local").value = siteData.localDelivery;
+      document.getElementById("ed-national").value = siteData.nationalDelivery;
+      document.getElementById("ed-pin").value = siteData.ownerPin || "1234";
+      document.getElementById("ed-status").textContent = "";
+      renderEditorItems();
+      document.getElementById("editor-modal").classList.add("open");
+    }
+
+    function closeEditor() { document.getElementById("editor-modal").classList.remove("open"); }
+
+    function renderEditorItems() {
+      document.getElementById("ed-items-list").innerHTML = siteData.items.map((item, idx) => `
+        <div class="edit-row">
+          <div>
+            <strong>${esc(item.name)}</strong> (${esc(item.price)})
+            <div style="font-size:0.78rem; color:var(--muted);">${esc(item.category)}</div>
+          </div>
+          <div style="display:flex; gap:0.35rem;">
+            <button class="btn btn-white btn-sm" onclick="editItem(${idx})">Edit</button>
+            <button class="btn btn-danger" onclick="deleteItem(${idx})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleFilePick(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 600;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          document.getElementById("item-img").value = canvas.toDataURL("image/jpeg", 0.72);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveItem() {
+      const idx = parseInt(document.getElementById("edit-index").value, 10);
+      const item = {
+        name: document.getElementById("item-name").value.trim(),
+        price: document.getElementById("item-price").value.trim(),
+        category: document.getElementById("item-cat").value.trim() || "Furniture",
+        desc: document.getElementById("item-desc").value.trim(),
+        image: document.getElementById("item-img").value.trim()
+      };
+      if (!item.name || !item.price) return alert("Please enter Item Name and Price.");
+      if (idx >= 0) siteData.items[idx] = item;
+      else siteData.items.push(item);
+      resetItemForm();
+      renderEditorItems();
+      renderSite();
+    }
+
+    function editItem(idx) {
+      const i = siteData.items[idx];
+      document.getElementById("edit-index").value = idx;
+      document.getElementById("form-item-title").textContent = "Editing: " + i.name;
+      document.getElementById("item-name").value = i.name;
+      document.getElementById("item-price").value = i.price;
+      document.getElementById("item-cat").value = i.category;
+      document.getElementById("item-desc").value = i.desc;
+      document.getElementById("item-img").value = i.image || "";
+    }
+
+    function deleteItem(idx) {
+      siteData.items.splice(idx, 1);
+      renderEditorItems();
+      renderSite();
+    }
+
+    function resetItemForm() {
+      document.getElementById("edit-index").value = "-1";
+      document.getElementById("form-item-title").textContent = "Add / Edit Item";
+      ["item-name","item-price","item-cat","item-desc","item-img","item-file"].forEach(id => document.getElementById(id).value = "");
+    }
+
+    function pullGeneralFields() {
+      siteData.company = document.getElementById("ed-company").value.trim();
+      siteData.sub = document.getElementById("ed-sub").value.trim();
+      siteData.founder = document.getElementById("ed-founder").value.trim();
+      siteData.tagline = document.getElementById("ed-tagline").value.trim();
+      siteData.about = document.getElementById("ed-about").value.trim();
+      siteData.currency = document.getElementById("ed-currency").value;
+      siteData.phone = document.getElementById("ed-phone").value.trim();
+      siteData.whatsapp = document.getElementById("ed-wa").value.trim();
+      siteData.facebook = document.getElementById("ed-fb").value.trim();
+      siteData.location = document.getElementById("ed-location").value.trim();
+      siteData.localDelivery = document.getElementById("ed-local").value.trim();
+      siteData.nationalDelivery = document.getElementById("ed-national").value.trim();
+      siteData.ownerPin = document.getElementById("ed-pin").value.trim() || "1234";
+    }
+
+    function applyEdits() {
+      pullGeneralFields();
+      renderSite();
+      document.getElementById("ed-status").textContent = "Preview updated! Tap Copy Updated HTML to save permanently.";
+    }
+
+    function buildHTML() {
+      pullGeneralFields();
+      renderSite();
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector("#editor-modal").classList.remove("open");
+      clone.querySelector("#img-modal").classList.remove("open");
+      clone.querySelector("#items-grid").innerHTML = "";
+      clone.querySelector("#category-tabs").innerHTML = "";
+      clone.querySelector("#ed-items-list").innerHTML = "";
+      clone.querySelector("#ed-status").textContent = "";
+      const safeJson = JSON.stringify(siteData, null, 2).replace(/<\//g, "<\\/");
+      clone.querySelector("#site-data").textContent = "\n" + safeJson + "\n  ";
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function copyUpdatedHTML() {
+      const html = buildHTML();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(html).then(() => {
+          document.getElementById("ed-status").textContent = "Copied! Paste this into index.html on GitHub.";
+        }).catch(() => fallbackCopy(html));
+      } else fallbackCopy(html);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      document.getElementById("ed-status").textContent = "Copied! Paste this into index.html on GitHub.";
+    }
+
+    function downloadUpdatedHTML() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([buildHTML()], { type: "text/html" }));
+      a.download = "index.html";
+      a.click();
+    }
+
+    renderSite();
+  </script>
+</body>
+</html>
